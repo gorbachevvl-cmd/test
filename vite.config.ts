@@ -7,6 +7,7 @@ import svgLoader from 'vite-svg-loader'
 const stylesDir = fileURLToPath(new URL('./src/assets/styles', import.meta.url))
 
 export default defineConfig({
+  base: '/test/',
   plugins: [vue(), svgLoader()],
   resolve: {
     alias: {
