@@ -1,0 +1,30 @@
+@use 'reset';
+
+body {
+  min-width: 320px;
+  max-width: 1600px;
+  margin: 0 auto;
+  font-family: $font-family-base;
+  font-size: $font-size-body;
+  font-weight: $font-weight-normal;
+  line-height: $line-height-base;
+  color: $text-t-main;
+  background: $bg-light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1 {
+  @include h1;
+}
+
+h2 {
+  @include h2;
+}
+
+.text-small {
+  @include text-small;
+}
+

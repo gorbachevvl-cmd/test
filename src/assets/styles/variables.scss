@@ -1,0 +1,79 @@
+// Colors — нейминг из Figma для удобства сопоставления
+$red: #EF2A82;
+$btn-p-default: $red;
+$text-t-white: #fff;
+$text-t-secondary: #8794BA;
+$dark-blue: #172755;
+$text-t-main: $dark-blue;
+$bg-light: #F8F9FF;
+$breakpoint-mobile: 768px;
+$max-content: 1180px;
+$max-content-mobile: 375px;
+$btn-p-hover: #D61069;
+$btn-p-pressed: #A60C51;
+$btn-p-border: #465B95;
+
+
+
+// Layout
+$header-height: 70px;
+$header-height-mobile: 62px;
+
+// z-index layers — единая шкала слоёв
+$z-behind: -1;
+$z-menu-mobile: 10;
+$z-header: 10;
+
+// Typography
+$font-family-base: 'Roboto', sans-serif;
+$font-weight-normal: 400;
+$font-weight-bold: 700;
+
+// Font sizes
+$font-size-body: 18px;
+$font-size-small: 16px;
+$font-size-h2: 40px;
+$font-size-h1: 50px;
+
+// Line heights
+$line-height-base: 1.4;
+$line-height-heading: 1.2;
+
+@mixin h1 {
+  font-size: $font-size-h1;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-heading;
+}
+
+@mixin h2 {
+  font-size: $font-size-h2;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-heading;
+}
+
+@mixin text-small {
+  font-family: $font-family-base;
+  font-size: $font-size-small;
+  line-height: $line-height-heading;
+}
+
+@mixin text-body {
+  font-size: $font-size-body;
+  line-height: $line-height-base;
+}
+
+@mixin text-body-m {
+  @include text-small;
+}
+
+@mixin h1-m {
+  font-size: 30px;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-heading;
+}
+
+@mixin h2-m {
+  font-size: 28px;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-heading;
+}
