@@ -28,3 +28,84 @@ h2 {
   @include text-small;
 }
 
+// --- Анимации появления (директива v-reveal) ---------------------------------
+.reveal {
+  opacity: 0;
+  transition:
+    opacity .7s cubic-bezier(.22, 1, .36, 1),
+    transform .7s cubic-bezier(.22, 1, .36, 1);
+  will-change: opacity, transform;
+
+  &--up {
+    transform: translateY(40px);
+  }
+
+  &--left {
+    transform: translateX(40px);
+  }
+
+  &--right {
+    transform: translateX(-40px);
+  }
+
+  &--zoom {
+    transform: scale(.94);
+  }
+
+  // Базовое направление, если модификатор не задан — выезд снизу.
+  &:not(.reveal--left, .reveal--right, .reveal--zoom) {
+    transform: translateY(40px);
+  }
+
+  &.is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// --- Появление контента при загрузке страницы --------------------------------
+@keyframes intro-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.intro {
+  opacity: 0;
+  animation: intro-up .8s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+// Шаги stagger для последовательного появления элементов hero.
+@for $i from 1 through 6 {
+  .intro--#{$i} {
+    animation-delay: #{$i * 0.12}s;
+  }
+}
+
+// --- Уважаем настройку «уменьшить движение» ----------------------------------
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .intro {
+    opacity: 1 !important;
+  }
+}
+

@@ -1,22 +1,58 @@
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import Button from '@/components/base/Button.vue'
+
+// Лёгкий parallax дашборда от движения мыши — добавляет глубины.
+const parallax = ref({ x: 0, y: 0 })
+
+let frame = 0
+const reduceMotion = typeof window !== 'undefined'
+  && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+function onMouseMove(e: MouseEvent) {
+  if (reduceMotion)
+    return
+  cancelAnimationFrame(frame)
+  frame = requestAnimationFrame(() => {
+    // Смещение в пределах ±18px относительно центра экрана.
+    const nx = (e.clientX / window.innerWidth - 0.5) * 2
+    const ny = (e.clientY / window.innerHeight - 0.5) * 2
+    parallax.value = { x: nx * 18, y: ny * 12 }
+  })
+}
+
+onMounted(() => {
+  // Parallax только на устройствах с мышью (десктоп).
+  if (window.matchMedia('(pointer: fine)').matches)
+    window.addEventListener('mousemove', onMouseMove, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  cancelAnimationFrame(frame)
+  window.removeEventListener('mousemove', onMouseMove)
+})
 </script>
 
 <template>
   <div class="monitor-dashboard">
     <div class="monitor-dashboard__wrap">
       <div class="monitor-dashboard__info">
-        <h1 class="monitor-dashboard__title">
+        <h1 class="monitor-dashboard__title intro intro--1">
           Monitor your business on real-time dashboard
         </h1>
-        <div class="monitor-dashboard__desc">
+        <div class="monitor-dashboard__desc intro intro--2">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Elementum nisi aliquet volutpat pellentesque volutpat
           est. Sapien in etiam vitae nibh nunc mattis imperdiet sed nullam.
         </div>
-        <Button>Try for free</Button>
+        <div class="intro intro--3 monitor-dashboard__button-wrap">
+          <Button>Try for free</Button>
+        </div>
       </div>
-      <div class="monitor-dashboard__right-content">
-        <div class="monitor-dashboard__preview" />
+      <div class="monitor-dashboard__right-content intro intro--2">
+        <div
+          class="monitor-dashboard__preview"
+          :style="{ '--px': `${parallax.x}px`, '--py': `${parallax.y}px` }"
+        />
       </div>
     </div>
   </div>
@@ -30,6 +66,10 @@ import Button from '@/components/base/Button.vue'
   width: 100%;
   height: 815px;
   overflow: hidden;
+
+  &__button-wrap {
+    width: 100%;
+  }
 
   @media (width <= $breakpoint-mobile) {
     height: auto;
@@ -122,6 +162,7 @@ import Button from '@/components/base/Button.vue'
   }
 
   &__right-content {
+    position: relative;
     display: flex;
     height: 554px;
 
@@ -137,10 +178,13 @@ import Button from '@/components/base/Button.vue'
     width: 873px;
     height: 100%;
     background: url("/monitor-dashboard/dashboard.svg") no-repeat;
-    transform: translateX(85px);
+
+    // Базовый сдвиг + parallax от мыши (переменные задаёт скрипт).
+    transform: translateX(85px) translate3d(var(--px, 0), var(--py, 0), 0);
+    transition: transform .4s cubic-bezier(.22, 1, .36, 1);
 
     @media (width <= 1000px) {
-      transform: translateX(0);
+      transform: translateX(0) translate3d(var(--px, 0), var(--py, 0), 0);
     }
 
     @media (width <= $breakpoint-mobile) {
@@ -149,7 +193,9 @@ import Button from '@/components/base/Button.vue'
       height: 100%;
       background: url("/monitor-dashboard/dashboard-mini.svg") no-repeat left center;
       background-size: contain;
+      transform: none;
     }
   }
+
 }
 </style>

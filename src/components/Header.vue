@@ -109,6 +109,11 @@ onUnmounted(() => {
     min-width: 150px;
     height: 100%;
     cursor: pointer;
+    transition: transform .3s cubic-bezier(.34, 1.56, .64, 1);
+
+    &:hover {
+      transform: scale(1.05);
+    }
   }
 
   &__nav {
@@ -130,6 +135,7 @@ onUnmounted(() => {
   }
 
   &__menu-link {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -138,6 +144,30 @@ onUnmounted(() => {
     color: $text-t-secondary;
     text-decoration: none;
     cursor: pointer;
+    transition: color .25s ease;
+
+    // Подчёркивание, растущее от центра при наведении.
+    &::after {
+      position: absolute;
+      right: 18px;
+      bottom: 22px;
+      left: 18px;
+      height: 2px;
+      content: "";
+      background: $red;
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    &:hover {
+      color: $text-t-white;
+    }
+
+    &:hover::after {
+      transform: scaleX(1);
+    }
   }
 
   &__auth {
